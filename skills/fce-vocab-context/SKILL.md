@@ -15,8 +15,11 @@ fce-vocab-context/
 │   ├── genres.md               ← 体裁库：9 个体裁的执行卡片（定下体裁后必读对应卡片）
 │   └── state.json              ← 交付台账：已用体裁 + 已用词条（抽签与去重的依据）
 └── assets/
-    ├── template.html           ← 页面模板（复制后替换内容，不要重新设计版式）
+    ├── template.html           ← 页面模板 = 最新一页的基线（复制后替换内容，不要重新设计版式；
+    │                              每交付一篇要把新页面覆盖回这里，路线图才会累积）
     ├── pick.py                 ← 随机抽体裁 + 打印词表黑名单
+    ├── validate_page.py        ← 交付前静态校验（词数 / div 配平 / 三方对齐 / 残留 / 打印 / 词表重叠）
+    ├── test_page.cjs           ← jsdom 功能验证（词汇表与打印附录是否真渲染、点击链路是否通）
     └── export_pdf.py           ← 把学习页导出成适合打印的 PDF
 ```
 
@@ -76,6 +79,14 @@ python3 assets/export_pdf.py --check <目录>       # 只体检哪些页面缺�
    失败时不要反复重试，直接告知用户需要用非沙箱方式执行。
 3. 导完必须校验：文件头应为 `%PDF-`、字节数非 0、页数合理（一页学习页正常 5–8 页）。
    脚本内置了这三项校验并会打印结果。
+
+⚠️ **第 4 个坑（第 6/7 篇踩过）：打印出来的字号莫名其妙变小。**
+症状：PDF 里正文 6–7pt（正常应为 9pt 基准），页数偏少。原因不是 CSS 字号写错，而是
+**⑥ 易错表的 `<td class="w">` 设了 `white-space:nowrap`** —— 表格的最小宽度 = 所有长句不换行的总宽，
+超过 A4 可打印宽度（约 703px），Chromium 打印时就整页等比缩放（2/3、0.82 都可能）。
+第 3 篇句子短所以没暴露，第 5 篇开始缩 18%，第 6/7 篇缩到 67%。
+修法：`td.w{white-space:normal}`（模板已改）。自查命令：用 PyMuPDF 数 PDF 里 span 的 size 分布（正常最多的是 9.0pt），或直接看 `validate_page.py` ⑤ 的
+「td.w 允许换行」这一项。**每次改模板/换体裁后都要确认这一条**，否则用户拿到的打印版字号会偏小。
 
 ### 第 ③ ④ 区块随体裁变 —— 查体裁库
 
@@ -147,21 +158,76 @@ key:{
 3. 写 90–120 词短文，把词条自然嵌进去。
 4. 写中译，逐句对齐高亮。
 5. 复制 `assets/template.html`，替换 passage / 中译 / `V` / 四张映射表 / 第 ③④⑥ 区块（④ 的表单列名行名抄体裁卡片）。
-6. 校验（固定三步，缺一不可）：
-   - **词数**：`python3` 提取 `id="en"` 的 `textContent` 去标签后 split。
-     ⚠️ 坑：正文若用了 `&mdash;`，`split(' ')` 会把破折号单独算成一个词 —— 用 `re.sub(r'[\u2014\u2013]','',t)` 剔除后再数。
-     **页面的词数不要手写死**，在模板里放一个 `<span id="wc">` 并用 JS 自动统计（token 需含字母或数字才计数），
-     页脚再放一个 `id="wc2"`。手写数字迟早和正文对不上。
-   - **三方对齐**：提取所有 `.hl` 的 `data-v`，逐一确认都能在 `V` 里找到；再比对 `ORDER` 与 `V` 的 key 集合互为子集（防止加了词忘进表）。
-     多篇时额外比对**所有已交付篇目**的 `V` key / `term` 集合两两交集为空。
-   - **语法**：抽出 `<script>` 内容跑 `node --check`；顺手 `grep -n '\*\*' <file>` 扫 Markdown 残留。
+   - **不要用编辑器手改这个 800 行长文件**，容易错位。推荐：写一个一次性 Python 脚本，
+     用「行区间 + 边界断言」精确替换 —— 计划表写成 `(起行, 止行, 新内容, 起始行断言, 结束行断言)`，
+     校验通过后再**倒序**（按起始行从大到小）拼接，避免替换后行号位移。
+     - ⚠️ **断言不是可选项**。实测它当场挡下多处错位：卡片的 `</div>` 落在区间外一行；结束断言误用 `==` 精确比较长行。
+       没有断言的话，这些都会静默写出错版页面。
+     - ⚠️ 断言一律用**子串判断**（`in`），不要 `==` 整行比较 —— 页脚/注释这类长行永远对不齐。
+     - ⚠️ 行号随模板更新而变，**每次都要重新 `grep -n` 定位**，不要沿用上一轮的行号。
+     - ⚠️⚠️ **最容易犯、后果最隐蔽的错：替换区间吞掉了卡片自己的闭合 `</div>`。**
+       第 4 篇就是这样翻车的 —— 路线图卡片的区间末尾误包了它的 `</div>`，产出后 `<div>` 比 `</div>` 多 1，
+       浏览器能忍（DOM 嵌套错位，下一张卡变成子卡片），静态文本断言和点击断言**全都不会报错**。
+       所以：① 替换前先确认区间**不含**卡片的结构性闭合标签（区间只覆盖卡片「内容」，不含首尾那对 div）；
+       ② 生成脚本里加一道**硬校验**，`<div>` 与 `</div>` 数量不等就直接拒绝写文件：
+       ```python
+       o = len(re.findall(r'<div\b', new_html)); c = len(re.findall(r'</div>', new_html))
+       if o != c: print(f'❌ div 不配平 {o-c:+d}'); sys.exit(3)
+       ```
+       ③ 交付时 `validate_page.py` 也会复查这一条。
+6. 校验（两个脚本 + 一遍语法，缺一不可）：
+   ```bash
+   # ① 静态：词数 / div 配平 / 三方对齐 / 残留 / 打印支持 / 词表零重叠
+   python3 assets/validate_page.py <新页面.html>
+
+   # ② 语法：抽出最后一个 <script> 跑 node --check
+   python3 -c "import re;h=open('<新页面>',encoding='utf-8').read();open('/tmp/a.js','w',encoding='utf-8').write(re.findall(r'<script>(.*?)</script>',h,re.S)[-1])"
+   node --check /tmp/a.js
+
+   # ③ 功能：jsdom 无头，NODE_PATH 必须指向受管 workspace
+   cd /Users/alan/.workbuddy/binaries/node/workspace
+   NODE_PATH=$PWD/node_modules "$(ls -d /Users/alan/.workbuddy/binaries/node/versions/2*/bin/node | sort -V | tail -1)" \
+     <技能目录>/assets/test_page.cjs <新页面.html>
+   ```
+   两个脚本内部已固化下面这些踩过的坑，**改脚本前先读一遍注释**：
+   - **词数必须从 `<body>` 之后提取**：模板顶部那段编写说明注释里**也含 `<p class="passage" id="en">` 与 `id="cn"` 示例标记**，
+     naive 正则会命中注释那一处，再一路吞到下一个 `</p>`（实测数出 768 词、英文高亮 0 处 —— 看着像页面坏了，其实是正则错了）。
+   - 正文若用了 `&mdash;`，`split(' ')` 会把破折号单独算成一个词 —— 先 `re.sub(r'[\u2014\u2013]','',t)` 再数。
+   - **顺带复查 div 配平**（第 4 篇的遗留 bug 就靠这条抓出来）。
+   - `SHORT` / `CL` 常把多个 key 写在同一行，用 `^  (\w+):` 计数会**只数到每行第一个**（实测 12 个只数出 4 个）——
+     必须用 `re.findall(r"(\w+):'", block)`。
+   - 词条的引号有两种：含撇号的词条会用双引号包起来（`term:"take sb's breath away"`），提取时要两种都覆盖。
+   - **英中 `.hl` key 序列必须完全一致**（不只数量相同，顺序也要对）—— 第 2 篇就是中文里漏了一处高亮，
+     直到第 5 轮加上这条检查才暴露（英文 12 / 中文 11）。发现后要回补老页面，别只修新篇。
+   - jsdom 断言要**从页面自身推导**期望值（词条数取 `ORDER` 长度、词数取 `#wc`），换一篇才能直接复用。
+   - 短语音标含空格（`/ət ði ˈeɪdʒ əv/`），匹配 IPA 的正则**别排除 `\s`**。
+   实测**每篇 41 项功能断言全绿**才算交付 —— **别只跑静态检查就交**。
 7. **回填台账**：把新篇目追加到 `references/state.json` 的 `delivered` 数组
    （n / title / file / genre / subject / words / coreWords / phrases / terms），
    并在页面的「路线图」卡里补一行。**漏了这步，下次抽签就会重复体裁和词表。**
+   - 回填后跑一遍自检：`delivered` 里所有 `terms` 拼起来**去重前后长度必须相等**（证明所有已交付篇目两两零重叠），
+     再用 `pick.py --peek` 确认新体裁已被标为 `[已用]`。
+   - 最后把新页面**覆盖回 `assets/template.html`** —— 模板始终等于最新一页的基线，
+     这样下一轮的「路线图」能继续累积，且 `@page` / `#printAppendix` 打印支持不会丢。
+     覆盖前先把旧模板备份到 `/tmp`（例如 `/tmp/template-backup-<上一体裁>-edition.html`），
+     覆盖后抽查：`@page` 在、`buildPrintAppendix` 在、`V` 词条数 = 12、路线图含最新一篇。
 8. `present_files` 呈现，并在正文里给出核心信息（体裁、词数、词条数、最有价值的那几条改写）。
 9. **（可选）导出打印版 PDF**：用户提「打印」「PDF」「纸质版」时，跑
    `python3 assets/export_pdf.py <新页面.html>`，把生成的 `.pdf` 一并 `present_files`。
-   导完自检页数（5–8 页为正常），并把 PDF 路径告诉用户。
+   导完自检页数（5–10 页为正常），并把 PDF 路径告诉用户。
+10. **每篇交付后主动问一句：要不要上传到 IMA「提子学习手册」**（用户 2026-12-24 明确要求）。
+    - 问法简短即可，例如：「要不要顺手存进 IMA《提子学习手册》？」
+    - 用户说要 → 走 `ima-mcp` 写入链路（只连了个人版 ima 时直接写）：
+      目标库固定为 **「提子学习手册」**，`knowledge_base_id = ima_kb_rA6Zt5fB`（写入前可用
+      `get_addable_knowledge_base_list` 复核 id，不要凭库名猜）。
+      步骤：`create_media`（`apply_upload_mode:1`、`content_type:"text/html"`、`file_ext:"html"`、
+      `file_name` 用页面文件名、`file_size` 用文件真实字节数、带 `knowledge_base_id`）→
+      拿到 `upload_url.presigned_url` 后用 **HTTP PUT** 上传原始字节，必须原样带
+      `auth_headers` 里三个头（`Content-Length` 要与 `file_size` 完全一致、`Content-Type: text/html`、
+      `x-cos-acl: private`）→ 用返回的 `media_id` 调 `add_knowledge` 完成入库。
+      三步少一步都不算成功；入库后 `get_knowledge_list` 复查条目在列表中，并告诉用户成功几条。
+      导入解析是异步的，刚入库显示「解析中」属正常。
+    - 用户说不要 / 没回应 → 不传，也不要反复追问。
 
 ## 设计约束
 

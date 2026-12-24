@@ -1,39 +1,272 @@
 {
-  "_说明": "本技能的交付台账。每生成一篇就追加一条 delivered 记录，并同步更新页面里的「路线图」卡。pick.py 会读这个文件来排除已用体裁、打印词表黑名单。",
-  "updated": "2026-09-17",
-  "delivered": [
-    {
-      "n": 1,
-      "title": "The Quiet Scientist",
-      "file": "outputs/fce-word-in-action.html",
-      "genre": "biography",
-      "subject": "屠呦呦 / 科学",
-      "words": 99,
-      "coreWords": ["remarkable", "dedicate oneself to", "tirelessly", "extraordinary", "persistence", "contribution", "be awarded"],
-      "phrases": ["from an early age", "be appointed to", "pay off", "in recognition of", "a source of inspiration"],
-      "terms": ["from an early age", "remarkable", "dedicate oneself to", "be appointed to", "tirelessly", "extraordinary", "persistence", "pay off", "in recognition of", "contribution", "be awarded", "a source of inspiration"]
-    },
-    {
-      "n": 2,
-      "title": "A Teacher Who Changed Their Lives",
-      "file": "outputs/fce-word-in-action-2.html",
-      "genre": "biography",
-      "subject": "张桂梅 / 教育",
-      "words": 107,
-      "coreWords": ["determined", "afford", "opportunity", "struggle", "overcome", "commitment", "deserve"],
-      "phrases": ["at the age of", "against all odds", "in the face of", "make a difference to", "a symbol of"],
-      "terms": ["at the age of", "afford", "opportunity", "determined", "struggle", "against all odds", "in the face of", "overcome", "commitment", "make a difference to", "a symbol of", "deserve"]
-    },
-    {
-      "n": 3,
-      "title": "A Place Worth the Journey",
-      "file": "outputs/fce-word-in-action-3.html",
-      "genre": "place",
-      "subject": "元阳梯田 / 旅行描写",
-      "words": 102,
-      "coreWords": ["remote", "scenery", "wander", "peaceful", "atmosphere", "realise", "journey"],
-      "phrases": ["one of the most … in …", "the moment (that) …", "take sb's breath away", "get away from it all", "be well worth it"],
-      "terms": ["remote", "scenery", "wander", "peaceful", "atmosphere", "realise", "journey", "one of the most … in …", "the moment (that) …", "take sb's breath away", "get away from it all", "be well worth it"]
-    }
-  ]
+ "_说明": "本技能的交付台账。每生成一篇就追加一条 delivered 记录，并同步更新页面里的「路线图」卡。pick.py 会读这个文件来排除已用体裁、打印词表黑名单。",
+ "updated": "2026-09-28",
+ "delivered": [
+  {
+   "n": 1,
+   "title": "The Quiet Scientist",
+   "file": "outputs/fce-word-in-action.html",
+   "genre": "biography",
+   "subject": "屠呦呦 / 科学",
+   "words": 99,
+   "coreWords": [
+    "remarkable",
+    "dedicate oneself to",
+    "tirelessly",
+    "extraordinary",
+    "persistence",
+    "contribution",
+    "be awarded"
+   ],
+   "phrases": [
+    "from an early age",
+    "be appointed to",
+    "pay off",
+    "in recognition of",
+    "a source of inspiration"
+   ],
+   "terms": [
+    "from an early age",
+    "remarkable",
+    "dedicate oneself to",
+    "be appointed to",
+    "tirelessly",
+    "extraordinary",
+    "persistence",
+    "pay off",
+    "in recognition of",
+    "contribution",
+    "be awarded",
+    "a source of inspiration"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "A Teacher Who Changed Their Lives",
+   "file": "outputs/fce-word-in-action-2.html",
+   "genre": "biography",
+   "subject": "张桂梅 / 教育",
+   "words": 107,
+   "coreWords": [
+    "determined",
+    "afford",
+    "opportunity",
+    "struggle",
+    "overcome",
+    "commitment",
+    "deserve"
+   ],
+   "phrases": [
+    "at the age of",
+    "against all odds",
+    "in the face of",
+    "make a difference to",
+    "a symbol of"
+   ],
+   "terms": [
+    "at the age of",
+    "afford",
+    "opportunity",
+    "determined",
+    "struggle",
+    "against all odds",
+    "in the face of",
+    "overcome",
+    "commitment",
+    "make a difference to",
+    "a symbol of",
+    "deserve"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "A Place Worth the Journey",
+   "file": "outputs/fce-word-in-action-3.html",
+   "genre": "place",
+   "subject": "元阳梯田 / 旅行描写",
+   "words": 102,
+   "coreWords": [
+    "remote",
+    "scenery",
+    "wander",
+    "peaceful",
+    "atmosphere",
+    "realise",
+    "journey"
+   ],
+   "phrases": [
+    "one of the most … in …",
+    "the moment (that) …",
+    "take sb's breath away",
+    "get away from it all",
+    "be well worth it"
+   ],
+   "terms": [
+    "remote",
+    "scenery",
+    "wander",
+    "peaceful",
+    "atmosphere",
+    "realise",
+    "journey",
+    "one of the most … in …",
+    "the moment (that) …",
+    "take sb's breath away",
+    "get away from it all",
+    "be well worth it"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "The Price of One More Video",
+   "file": "outputs/fce-word-in-action-4.html",
+   "genre": "technology",
+   "subject": "短视频与屏幕时间 / 影响类议论文",
+   "words": 110,
+   "coreWords": [
+    "screen",
+    "device",
+    "convenient",
+    "efficient",
+    "addicted",
+    "affect",
+    "replace"
+   ],
+   "phrases": [
+    "at the touch of a button",
+    "a double-edged sword",
+    "in the long run",
+    "rely on",
+    "come at a price"
+   ],
+   "terms": [
+    "screen",
+    "device",
+    "convenient",
+    "efficient",
+    "addicted",
+    "affect",
+    "replace",
+    "at the touch of a button",
+    "a double-edged sword",
+    "in the long run",
+    "rely on",
+    "come at a price"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "The Night the Rain Won",
+   "file": "outputs/fce-word-in-action-5.html",
+   "genre": "narrative",
+   "subject": "一次露营搞砸了 / 经历叙述",
+   "words": 118,
+   "coreWords": [
+    "nervous",
+    "hesitant",
+    "panic",
+    "awkward",
+    "embarrassed",
+    "gradually",
+    "relieved"
+   ],
+   "phrases": [
+    "on the verge of",
+    "out of the blue",
+    "to my surprise",
+    "before I knew it",
+    "end up doing"
+   ],
+   "terms": [
+    "nervous",
+    "hesitant",
+    "panic",
+    "awkward",
+    "embarrassed",
+    "gradually",
+    "relieved",
+    "on the verge of",
+    "out of the blue",
+    "to my surprise",
+    "before I knew it",
+    "end up doing"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "A Little Book About Big Questions",
+   "file": "outputs/fce-word-in-action-6.html",
+   "genre": "review",
+   "subject": "《小王子》书评 / 评价评论",
+   "words": 119,
+   "coreWords": [
+    "plot",
+    "brilliant",
+    "dull",
+    "disappointing",
+    "worthwhile",
+    "recommend",
+    "impressive"
+   ],
+   "phrases": [
+    "What I liked most was…",
+    "fall short of",
+    "be perfect for",
+    "not everyone's cup of tea",
+    "it didn't quite work for me"
+   ],
+   "terms": [
+    "What I liked most was…",
+    "plot",
+    "brilliant",
+    "dull",
+    "disappointing",
+    "worthwhile",
+    "recommend",
+    "impressive",
+    "fall short of",
+    "be perfect for",
+    "not everyone's cup of tea",
+    "it didn't quite work for me"
+   ]
+  },
+  {
+   "n": 7,
+   "title": "A Stitch in Time",
+   "file": "outputs/fce-word-in-action-7.html",
+   "genre": "opinion",
+   "subject": "修还是扔 / 观点议论（Essay）",
+   "words": 119,
+   "coreWords": [
+    "advantage",
+    "drawback",
+    "effective",
+    "prevent",
+    "encourage",
+    "valuable",
+    "essential"
+   ],
+   "phrases": [
+    "It seems to me that…",
+    "play a part in",
+    "There is little doubt that…",
+    "all things considered",
+    "have a positive effect on"
+   ],
+   "terms": [
+    "advantage",
+    "It seems to me that…",
+    "drawback",
+    "play a part in",
+    "There is little doubt that…",
+    "effective",
+    "prevent",
+    "encourage",
+    "all things considered",
+    "valuable",
+    "essential",
+    "have a positive effect on"
+   ]
+  }
+ ]
 }
