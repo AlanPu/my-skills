@@ -215,19 +215,6 @@ key:{
 9. **（可选）导出打印版 PDF**：用户提「打印」「PDF」「纸质版」时，跑
    `python3 assets/export_pdf.py <新页面.html>`，把生成的 `.pdf` 一并 `present_files`。
    导完自检页数（5–10 页为正常），并把 PDF 路径告诉用户。
-10. **每篇交付后主动问一句：要不要上传到 IMA「提子学习手册」**（用户 2026-12-24 明确要求）。
-    - 问法简短即可，例如：「要不要顺手存进 IMA《提子学习手册》？」
-    - 用户说要 → 走 `ima-mcp` 写入链路（只连了个人版 ima 时直接写）：
-      目标库固定为 **「提子学习手册」**，`knowledge_base_id = ima_kb_rA6Zt5fB`（写入前可用
-      `get_addable_knowledge_base_list` 复核 id，不要凭库名猜）。
-      步骤：`create_media`（`apply_upload_mode:1`、`content_type:"text/html"`、`file_ext:"html"`、
-      `file_name` 用页面文件名、`file_size` 用文件真实字节数、带 `knowledge_base_id`）→
-      拿到 `upload_url.presigned_url` 后用 **HTTP PUT** 上传原始字节，必须原样带
-      `auth_headers` 里三个头（`Content-Length` 要与 `file_size` 完全一致、`Content-Type: text/html`、
-      `x-cos-acl: private`）→ 用返回的 `media_id` 调 `add_knowledge` 完成入库。
-      三步少一步都不算成功；入库后 `get_knowledge_list` 复查条目在列表中，并告诉用户成功几条。
-      导入解析是异步的，刚入库显示「解析中」属正常。
-    - 用户说不要 / 没回应 → 不传，也不要反复追问。
 
 ## 设计约束
 
