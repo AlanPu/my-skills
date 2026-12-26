@@ -57,5 +57,5 @@ cases:
     expect_trigger: true
 
   - id: assignee-and-list
-    prompt: 这些任务加到 🧚提子 清单里，执行人写提子
+    prompt: 这些任务加到 提子 清单里，执行人写提子
     expect_trigger: true

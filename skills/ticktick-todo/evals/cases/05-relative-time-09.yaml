@@ -2,7 +2,7 @@
 # 相对时间 + 前导零：SKILL.md 第一个示例就是这个组合。
 #
 # 这条用例演示"用真实世界输入跑出的 bug"：
-#   bash create_task_official_url.sh "英语课" "明天 09:00" "" "🧚提子"
+#   bash create_task_official_url.sh "英语课" "明天 09:00" "" "提子"
 # 会打印 "09: value too great for base"，然后**静默退化成全天任务**，
 # 并且 content 里还留着 "明天 09:00" 这种不会被 TickTick 识别的相对时间。
 #
@@ -20,7 +20,7 @@ allow_fail: true
 fixed_today: "2026-10-18"
 fixed_tomorrow: "2026-10-19"
 
-args: ["英语课", "明天 09:00", "", "🧚提子"]
+args: ["英语课", "明天 09:00", "", "提子"]
 
 checks:
   - kind: url

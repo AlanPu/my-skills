@@ -81,7 +81,7 @@ ticktick://x-callback-url/v1/add_task?title=任务标题&startDate=2026-02-23T09
 3. **用户确认**：将识别结果提交给用户确认
 4. **创建任务**：根据用户确认的日期，使用以下命令创建任务：
    ```bash
-   bash .trae/skills/ticktick-todo/create_task_official_url.sh "英语课" "2026-03-02 20:00" "" "🧚提子"
+   bash .trae/skills/ticktick-todo/create_task_official_url.sh "英语课" "2026-03-02 20:00" "" "提子"
    ```
 5. **验证任务**：检查滴答清单中是否成功创建了任务
 
@@ -90,7 +90,7 @@ ticktick://x-callback-url/v1/add_task?title=任务标题&startDate=2026-02-23T09
 ### 时间调整规则
 - **任务开始时间**：识别到的时间 - 10分钟
 - **任务内容时间**：显示识别到的原始时间
-- **清单**：默认放入"🧚提子"清单
+- **清单**：默认放入"提子"清单
 - **任务标题**：默认使用"英语课"
 
 ### 支持的时间格式
@@ -107,13 +107,13 @@ ticktick://x-callback-url/v1/add_task?title=任务标题&startDate=2026-02-23T09
 ### 示例 1：基本用法
 ```bash
 # 创建明天上午9点的英语课任务
-bash .trae/skills/ticktick-todo/create_task_official_url.sh "英语课" "明天 09:00" "" "🧚提子"
+bash .trae/skills/ticktick-todo/create_task_official_url.sh "英语课" "明天 09:00" "" "提子"
 ```
 
 ### 示例 2：使用具体日期
 ```bash
 # 创建3月2日晚上8点的英语课任务
-bash .trae/skills/ticktick-todo/create_task_official_url.sh "" "2026-03-02 20:00" "" "🧚提子"
+bash .trae/skills/ticktick-todo/create_task_official_url.sh "" "2026-03-02 20:00" "" "提子"
 ```
 
 ### 示例 3：使用默认值
@@ -129,3 +129,4 @@ bash .trae/skills/ticktick-todo/create_task_official_url.sh
 - 手动创建是最直接的方式，适用于所有场景
 - 从日历截图创建任务时，需要用户确认识别结果
 - 任务开始时间会自动提前10分钟，任务内容显示原始时间
+- 清单名必须与滴答清单中已有清单完全一致（当前为「提子」，不含表情符号），否则 URL Scheme 会默认落到收件箱

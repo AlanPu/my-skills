@@ -6,7 +6,7 @@
 case: absolute_time_subtracts_10_minutes
 note: 核心契约——开始时间提前 10 分钟，内容保留原始时间
 
-args: ["英语课", "2026-03-02 20:00", "", "🧚提子"]
+args: ["英语课", "2026-03-02 20:00", "", "提子"]
 
 checks:
   # ① URL 结构：能下断言的前提是 URL 对得上官方格式
@@ -29,7 +29,7 @@ checks:
     value: "英语课"
   - kind: url
     param: list
-    value: "🧚提子"
+    value: "提子"
   # ④ 没有重复构造
   - kind: direct
     param: count

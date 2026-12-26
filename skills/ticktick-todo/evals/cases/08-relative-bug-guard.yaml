@@ -17,7 +17,7 @@ allow_fail: true
 fixed_today: "2026-10-18"
 fixed_tomorrow: "2026-10-19"
 
-args: ["英语课", "明天 09:00", "", "🧚提子"]
+args: ["英语课", "明天 09:00", "", "提子"]
 
 checks:
   # 现状：09:00 算术失败 → allDay=true，startDate 落到当天 00:00

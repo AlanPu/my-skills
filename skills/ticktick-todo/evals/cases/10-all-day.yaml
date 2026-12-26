@@ -7,7 +7,7 @@
 case: date_only_is_all_day
 note: 只给日期不给时间 → 全天任务
 
-args: ["交作业", "2026-03-06", "", "🧚提子"]
+args: ["交作业", "2026-03-06", "", "提子"]
 
 checks:
   - kind: url
